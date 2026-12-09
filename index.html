@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#14181F" />
+  <title>Vivek — Computer Science Student &amp; Backend Engineer</title>
+  <meta
+    name="description"
+    content="I'm Vivek (vivekcodes07), a Computer Science student and backend-focused full stack engineer building reliable APIs, data layers, and learning in public."
+  />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Vivek — Computer Science Student & Backend Engineer" />
+  <meta
+    property="og:description"
+    content="Computer Science student focused on backend engineering, APIs, and data layers — building systems and documenting the journey in public."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./img/img.webp" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/webp" href="./img/img.webp" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- Top scroll progress bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Skip link for keyboard accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header / Navbar -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="nav__brand" href="#hero" aria-label="Vivek home">
+        <svg
+          class="nav__brand-icon"
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="8 6 2 12 8 18" />
+          <polyline points="16 6 22 12 16 18" />
+          <line x1="14" y1="4" x2="10" y2="20" />
+        </svg>
+        <span class="nav__brand-text">Vivek</span>
+      </a>
+
+      <div class="nav__right">
+        <ul class="nav__menu" id="nav-menu">
+          <li><a class="nav__link" href="#hero">Home</a></li>
+          <li><a class="nav__link" href="#about">About</a></li>
+          <li><a class="nav__link" href="#skills">Skills</a></li>
+          <li><a class="nav__link" href="#projects">Projects</a></li>
+          <li><a class="nav__link" href="#background">Background</a></li>
+          <li><a class="nav__link" href="#contact">Contact</a></li>
+        </ul>
+
+        <button
+          type="button"
+          class="nav__toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav__toggle-line"></span>
+          <span class="nav__toggle-line"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero__grid">
+        <!-- Left column -->
+        <div class="hero__intro reveal">
+          <div class="hero__accent-bar" aria-hidden="true"></div>
+          <p class="hero__kicker">COMPUTER SCIENCE STUDENT &middot; VIVEKCODES07</p>
+          <h1 class="hero__title">
+            I'm Vivek,<br />
+            a Backend Engineer
+          </h1>
+          <p class="hero__tagline">
+            Computer Science student focused on backend systems, APIs, and data layers — digging
+            into how things work under the hood and building in public.
+          </p>
+          <div class="hero__actions">
+            <a
+              class="hero__scroll-btn"
+              href="#projects"
+              aria-label="Jump to Projects"
+              title="View Projects"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </a>
+            <a class="hero__cta-link" href="#projects">
+              <span>VIEW PROJECTS</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a class="hero__cta-link hero__cta-link--muted" href="#contact">
+              <span>SAY HELLO</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Center column: Uncropped, proportional profile picture -->
+        <div class="hero__media reveal">
+          <div class="portrait-box">
+            <img
+              class="portrait-box__img"
+              src="./img/img.webp"
+              alt="Portrait of Vivek"
+            />
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <aside class="hero__aside reveal" aria-label="Quick overview and social links">
+          <div class="aside-block">
+            <h2 class="aside-block__label">ABOUT ME</h2>
+            <p class="aside-block__text">
+              I spend most of my time on the backend — building APIs that don't fall over and data
+              layers that stay clean as products grow.
+            </p>
+            <a class="editorial-link" href="#about">
+              <span>LEARN MORE</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="aside-block">
+            <h2 class="aside-block__label">FEATURED PROJECT</h2>
+            <p class="aside-block__text">
+              <strong>BlockVote</strong> — Blockchain-based e-voting with React + Vite and Node.js
+              + Express.
+            </p>
+            <a
+              class="editorial-link"
+              href="https://github.com/VivekCodes07/blockvote-app"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>OPEN ON GITHUB</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="aside-block aside-block--socials">
+            <h2 class="aside-block__label">FOLLOW ME</h2>
+            <div class="social-row">
+              <a
+                class="social-icon"
+                href="https://github.com/vivekcodes07"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub (@vivekcodes07)"
+                title="GitHub"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+                </svg>
+              </a>
+              <a
+                class="social-icon"
+                href="https://x.com/sherlock_codes"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X (@sherlock_codes)"
+                title="X"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+              <a
+                class="social-icon"
+                href="https://www.instagram.com/thisainthim___/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                title="Instagram"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm9.5 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- AboutMe Section -->
+    <section class="section section--surface" id="about">
+      <div class="container">
+        <div class="about__grid">
+          <div class="about__lead reveal">
+            <p class="section-kicker"><span class="section-kicker__slash">/</span> ABOUT ME</p>
+            <h2 class="section__heading">AboutMe.</h2>
+            <p class="about__handle">
+              CS Student &middot; <a href="https://github.com/vivekcodes07" target="_blank" rel="noopener noreferrer">@vivekcodes07</a>
+            </p>
+          </div>
+
+          <div class="about__body reveal">
+            <p class="about__bio">
+              I'm Vivek (<code>vivekcodes07</code>), a Computer Science student focused on backend
+              engineering, APIs, and data layers. I live on the backend — the part nobody really
+              thinks about until something breaks.
+            </p>
+            <p class="about__bio">
+              My approach: understand the underlying system before building on top of it. I don't
+              just copy what works; I dig until I know <em>why</em> it works. I learn loudly, ship
+              often, and document what I figure out in public.
+            </p>
+
+            <div class="focus-cards">
+              <article class="panel focus-card">
+                <span class="focus-card__symbol" aria-hidden="true">&gt;_</span>
+                <h3 class="focus-card__title">Backend &amp; Data Layers</h3>
+                <p class="focus-card__text">
+                  Node.js, Express.js, MongoDB, and MySQL — building predictable REST APIs and
+                  clean data models that don't fall over under pressure.
+                </p>
+              </article>
+
+              <article class="panel focus-card">
+                <span class="focus-card__symbol" aria-hidden="true">&lt;/&gt;</span>
+                <h3 class="focus-card__title">Systems &amp; Open Notes</h3>
+                <p class="focus-card__text">
+                  Data structures, algorithms, TypeScript, and JavaScript internals — studied in
+                  depth and shared openly across my GitHub journals.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Tools Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section__header reveal">
+          <p class="section-kicker"><span class="section-kicker__slash">/</span> TECH STACK</p>
+          <h2 class="section__heading">Skills &amp; Tools.</h2>
+        </div>
+
+        <div class="skills__grid">
+          <!-- Languages -->
+          <article class="panel skill-group reveal">
+            <header class="skill-group__head">
+              <span class="mono-badge">01 // LANGUAGES</span>
+              <h3 class="skill-group__title">Languages</h3>
+            </header>
+            <ul class="skill-tiles">
+              <li class="skill-tile">
+                <img
+                  src="https://skillicons.dev/icons?i=js"
+                  alt="JavaScript icon"
+                  width="30"
+                  height="30"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                <span>JavaScript</span>
+              </li>
+              <li class="skill-tile">
+                <img
+                  src="https://skillicons.dev/icons?i=ts"
+                  alt="TypeScript icon"
+                  width="30"
+                  height="30"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                <span>TypeScript</span>
+              </li>
+              <li class="skill-tile">
+                <img
+                  src="https://skillicons.dev/icons?i=java"
+                  alt="Java icon"
+                  width="30"
+                  height="30"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                <span>Java</span>
+              </li>
+              <li class="skill-tile">
+                <img
+                  src="https://skillicons.dev/icons?i=py"
+                  alt="Python icon"
+                  width="30"
+                  height="30"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                <span>Python</span>
+              </li>
+              <li class="skill-tile">
+                <img
+                  src="https://skillicons.dev/icons?i=c"
+                  alt="C icon"
+                  width="30"
+                  height="30"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                <span>C</span>
+              </li>
+              <li class="skill-tile">
+                <img
+                  src="https://skillicons.dev/icons?i=cpp"
+                  alt="C++ icon"
+                  width="30"
+                  height="30"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                <span>C++</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Backend -->
+          <article class="panel skill-group reveal">
+            <header class="skill-group__head">
+              <span class="mono-badge">02 // BACKEND</span>
+              <h3 class="skill-group__title">Backend</h3>
+            </header>
+            <ul class="skill-tiles">
+              <li class="skill-tile">
+                <img
+                  src="https://skillicons.dev/icons?i=nodejs"
+                  alt="Node.js icon"
+                  width="30"
+                  height="30"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                <span>Node.js</span>
+              </li>
+              <li class="skill-tile">
+                <img
+                  src="https://skillicons.dev/icons?i=express"
+                  alt="Express.js icon"
+                  width="30"
+                  height="30"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                <span>Express.js</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Databases -->
+          <article class="panel skill-group reveal">
+            <header class="skill-group__head">
+              <span class="mono-badge">03 // DATABASES</span>
+              <h3 class="skill-group__title">Databases</h3>
+            </header>
+            <ul class="skill-tiles">
+              <li class="skill-tile">
+                <img
+                  src="https://skillicons.dev/icons?i=mongodb"
+                  alt="MongoDB icon"
+                  width="30"
+                  height="30"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                <span>MongoDB</span>
+              </li>
+              <li class="skill-tile">
+                <img
+                  src="https://skillicons.dev/icons?i=mysql"
+                  alt="MySQL icon"
+                  width="30"
+                  height="30"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                <span>MySQL</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Projects Section -->
+    <section class="section section--surface" id="projects">
+      <div class="container">
+        <div class="section__header reveal">
+          <p class="section-kicker"><span class="section-kicker__slash">/</span> PORTFOLIO</p>
+          <h2 class="section__heading">Selected Projects.</h2>
+        </div>
+
+        <div class="projects__grid">
+          <!-- 01 BlockVote -->
+          <article class="panel project-card project-card--featured reveal">
+            <div class="project-card__top">
+              <div class="project-card__meta">
+                <span class="badge-featured">Featured</span>
+                <span class="mono-badge">NODE.JS / REACT</span>
+              </div>
+              <span class="project-card__num" aria-hidden="true">01</span>
+            </div>
+            <h3 class="project-card__title">BlockVote</h3>
+            <p class="project-card__desc">
+              A blockchain-based e-voting system pairing a React + Vite dashboard with a Node.js +
+              Express backend, built to explore transparent and tamper-resistant voting workflows.
+            </p>
+            <ul class="project-card__tags" aria-label="Technologies used">
+              <li>Node.js</li>
+              <li>Express</li>
+              <li>React + Vite</li>
+              <li>Blockchain</li>
+            </ul>
+            <a
+              class="editorial-link project-card__link"
+              href="https://github.com/VivekCodes07/blockvote-app"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>VIEW PROJECT</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          </article>
+
+          <!-- 02 BackendForge -->
+          <article class="panel project-card reveal">
+            <div class="project-card__top">
+              <span class="mono-badge">MONGODB / BACKEND</span>
+              <span class="project-card__num" aria-hidden="true">02</span>
+            </div>
+            <h3 class="project-card__title">BackendForge</h3>
+            <p class="project-card__desc">
+              Exploring and building practical backend services with MongoDB and Node.js.
+            </p>
+            <ul class="project-card__tags" aria-label="Technologies used">
+              <li>MongoDB</li>
+              <li>Node.js</li>
+              <li>Backend</li>
+            </ul>
+            <a
+              class="editorial-link project-card__link"
+              href="https://github.com/VivekCodes07/BackendForge"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>VIEW PROJECT</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          </article>
+
+          <!-- 03 BackendJournal -->
+          <article class="panel project-card reveal">
+            <div class="project-card__top">
+              <span class="mono-badge">SYSTEMS / NOTES</span>
+              <span class="project-card__num" aria-hidden="true">03</span>
+            </div>
+            <h3 class="project-card__title">BackendJournal</h3>
+            <p class="project-card__desc">
+              Backend concepts, experiments, and architecture patterns documented along the way.
+            </p>
+            <ul class="project-card__tags" aria-label="Technologies used">
+              <li>Architecture</li>
+              <li>APIs</li>
+              <li>Notes</li>
+            </ul>
+            <a
+              class="editorial-link project-card__link"
+              href="https://github.com/VivekCodes07/BackendJournal"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>VIEW PROJECT</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          </article>
+
+          <!-- 04 TheDSAJournal -->
+          <article class="panel project-card reveal">
+            <div class="project-card__top">
+              <span class="mono-badge">DSA / ALGORITHMS</span>
+              <span class="project-card__num" aria-hidden="true">04</span>
+            </div>
+            <h3 class="project-card__title">TheDSAJournal</h3>
+            <p class="project-card__desc">
+              Data structures, algorithms, and problem-solving patterns broken down in depth.
+            </p>
+            <ul class="project-card__tags" aria-label="Technologies used">
+              <li>DSA</li>
+              <li>Algorithms</li>
+              <li>Problem Solving</li>
+            </ul>
+            <a
+              class="editorial-link project-card__link"
+              href="https://github.com/VivekCodes07/TheDSAJournal"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>VIEW PROJECT</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          </article>
+
+          <!-- 05 TypeScript_Logs -->
+          <article class="panel project-card reveal">
+            <div class="project-card__top">
+              <span class="mono-badge">TYPESCRIPT</span>
+              <span class="project-card__num" aria-hidden="true">05</span>
+            </div>
+            <h3 class="project-card__title">TypeScript_Logs</h3>
+            <p class="project-card__desc">
+              Type-safe architecture and my ongoing notes through the TypeScript ecosystem.
+            </p>
+            <ul class="project-card__tags" aria-label="Technologies used">
+              <li>TypeScript</li>
+              <li>Type Safety</li>
+              <li>Logs</li>
+            </ul>
+            <a
+              class="editorial-link project-card__link"
+              href="https://github.com/VivekCodes07/TypeScript_Logs"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>VIEW PROJECT</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          </article>
+
+          <!-- 06 JavaScript-Concept-Archive -->
+          <article class="panel project-card reveal">
+            <div class="project-card__top">
+              <span class="mono-badge">JAVASCRIPT</span>
+              <span class="project-card__num" aria-hidden="true">06</span>
+            </div>
+            <h3 class="project-card__title">JavaScript-Concept-Archive</h3>
+            <p class="project-card__desc">
+              All my JavaScript internals and core concept notes collected in one place.
+            </p>
+            <ul class="project-card__tags" aria-label="Technologies used">
+              <li>JavaScript</li>
+              <li>Internals</li>
+              <li>Archive</li>
+            </ul>
+            <a
+              class="editorial-link project-card__link"
+              href="https://github.com/VivekCodes07/JavaScript-Concept-Archive"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>VIEW PROJECT</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          </article>
+        </div>
+
+        <div class="projects__more reveal">
+          <a
+            class="editorial-link"
+            href="https://github.com/vivekcodes07?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>VIEW ALL REPOSITORIES ON GITHUB</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Background Section -->
+    <section class="section" id="background">
+      <div class="container">
+        <div class="section__header reveal">
+          <p class="section-kicker"><span class="section-kicker__slash">/</span> JOURNEY</p>
+          <h2 class="section__heading">Background.</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="panel timeline__item reveal">
+            <div class="timeline__meta">
+              <span class="badge-featured">CURRENT</span>
+              <span class="mono-badge">ACADEMICS</span>
+            </div>
+            <div class="timeline__content">
+              <h3 class="timeline__title">Computer Science Student</h3>
+              <p class="timeline__sub">Undergraduate Studies</p>
+              <p class="timeline__desc">
+                Studying core computer science fundamentals — data structures, algorithms,
+                operating systems, and database management — while applying them directly in backend
+                projects.
+              </p>
+            </div>
+          </article>
+
+          <article class="panel timeline__item reveal">
+            <div class="timeline__meta">
+              <span class="mono-badge">PROJECT</span>
+              <span class="mono-badge">FULL STACK</span>
+            </div>
+            <div class="timeline__content">
+              <h3 class="timeline__title">BlockVote</h3>
+              <p class="timeline__sub">Blockchain E-Voting Application</p>
+              <p class="timeline__desc">
+                Built a full-stack e-voting platform combining a React + Vite dashboard with a
+                Node.js + Express backend to explore verifiable, tamper-resistant voting flows.
+              </p>
+            </div>
+          </article>
+
+          <article class="panel timeline__item reveal">
+            <div class="timeline__meta">
+              <span class="mono-badge">OPEN NOTES</span>
+              <span class="mono-badge">ONGOING</span>
+            </div>
+            <div class="timeline__content">
+              <h3 class="timeline__title">Learning &amp; Writing in Public</h3>
+              <p class="timeline__sub">GitHub Engineering Journals</p>
+              <p class="timeline__desc">
+                Maintaining open repositories like
+                <a href="https://github.com/VivekCodes07/BackendJournal" target="_blank" rel="noopener noreferrer">BackendJournal</a>,
+                <a href="https://github.com/VivekCodes07/TheDSAJournal" target="_blank" rel="noopener noreferrer">TheDSAJournal</a>,
+                and
+                <a href="https://github.com/VivekCodes07/TypeScript_Logs" target="_blank" rel="noopener noreferrer">TypeScript_Logs</a>
+                to break down concepts clearly as I learn them.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section--surface" id="contact">
+      <div class="container">
+        <div class="panel contact__panel reveal">
+          <div class="contact__copy">
+            <p class="section-kicker"><span class="section-kicker__slash">/</span> CONTACT</p>
+            <h2 class="contact__title">PingMe.</h2>
+            <p class="contact__text">
+              Open to backend engineering roles, internships, scalable product work, and thoughtful
+              technical conversations.
+            </p>
+            <div class="contact__email-row">
+              <a class="contact__email-link" href="mailto:kumarvivek76923@gmail.com">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <span>kumarvivek76923@gmail.com</span>
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                id="copy-email-btn"
+                data-email="kumarvivek76923@gmail.com"
+                aria-label="Copy email address"
+              >
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="contact__links">
+            <a
+              class="social-btn"
+              href="https://github.com/vivekcodes07"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a
+              class="social-btn"
+              href="https://x.com/sherlock_codes"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+              <span>X</span>
+            </a>
+
+            <a
+              class="social-btn"
+              href="https://www.instagram.com/thisainthim___/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm9.5 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+              </svg>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__brand">Built by Vivek</p>
+      <a class="site-footer__top" href="#hero" aria-label="Back to top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="./js/main.js" defer></script>
+</body>
+</html>
