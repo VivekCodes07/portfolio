@@ -17,6 +17,7 @@
     let targetY = currentY;
     let isAnimating = false;
     let rafId = null;
+    let glideRafId = null;
 
     function getMaxScroll() {
       return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -24,6 +25,55 @@
 
     function clampScroll(value) {
       return Math.min(Math.max(value, 0), getMaxScroll());
+    }
+
+    function stopAllScrollAnimations() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (glideRafId !== null) {
+        cancelAnimationFrame(glideRafId);
+        glideRafId = null;
+      }
+      isAnimating = false;
+    }
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function smoothGlideTo(dest) {
+      stopAllScrollAnimations();
+      const startY = window.scrollY || 0;
+      const clampedDest = clampScroll(dest);
+      const distance = clampedDest - startY;
+      if (Math.abs(distance) < 1) return;
+
+      const duration = Math.min(900, Math.max(520, Math.abs(distance) * 0.28));
+      const startTime = performance.now();
+      isAnimating = true;
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeInOutCubic(progress);
+        currentY = startY + distance * eased;
+        targetY = currentY;
+        window.scrollTo(0, currentY);
+
+        if (progress < 1) {
+          glideRafId = requestAnimationFrame(step);
+        } else {
+          currentY = clampedDest;
+          targetY = clampedDest;
+          window.scrollTo(0, clampedDest);
+          glideRafId = null;
+          isAnimating = false;
+        }
+      }
+
+      glideRafId = requestAnimationFrame(step);
     }
 
     function tickScroll() {
@@ -54,6 +104,14 @@
       (event) => {
         if (event.ctrlKey || event.metaKey) return;
         event.preventDefault();
+
+        if (glideRafId !== null) {
+          cancelAnimationFrame(glideRafId);
+          glideRafId = null;
+          isAnimating = false;
+          currentY = window.scrollY || 0;
+          targetY = currentY;
+        }
 
         let delta = event.deltaY;
         if (event.deltaMode === 1) delta *= 36;
@@ -97,8 +155,7 @@
             ? 0
             : target.getBoundingClientRect().top + (window.scrollY || 0) - headerOffset;
 
-        targetY = clampScroll(dest);
-        kickScroll();
+        smoothGlideTo(dest);
 
         if (history.pushState) {
           history.pushState(null, "", href);
