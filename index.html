@@ -20,7 +20,8 @@
   <meta property="og:image" content="./img/img.webp" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/webp" href="./img/img.webp" />
+  <link rel="icon" type="image/svg+xml" href="./img/favicon.svg" />
+  <link rel="alternate icon" type="image/webp" href="./img/img.webp" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -239,7 +240,7 @@
         <div class="about__grid">
           <div class="about__lead reveal">
             <p class="section-kicker"><span class="section-kicker__slash">/</span> ABOUT ME</p>
-            <h2 class="section__heading">AboutMe.</h2>
+            <h2 class="section__heading">About Me.</h2>
             <p class="about__handle">
               Backend Engineer &middot; <a href="https://github.com/vivekcodes07" target="_blank" rel="noopener noreferrer">@vivekcodes07</a>
             </p>
@@ -850,7 +851,7 @@
         <div class="panel contact__panel reveal">
           <div class="contact__copy">
             <p class="section-kicker"><span class="section-kicker__slash">/</span> CONTACT</p>
-            <h2 class="contact__title">PingMe.</h2>
+            <h2 class="contact__title">Get in Touch.</h2>
             <p class="contact__text">
               Open to backend engineering opportunities, internships, meaningful technical
               collaborations, and conversations around backend development, APIs, and software
@@ -920,51 +921,79 @@
 
   <!-- Footer -->
   <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <div class="site-footer__identity">
-        <a class="site-footer__brand" href="#hero">
-          <svg
-            class="site-footer__icon"
-            viewBox="0 0 24 24"
-            width="18"
-            height="18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <polyline points="8 6 2 12 8 18" />
-            <polyline points="16 6 22 12 16 18" />
-            <line x1="14" y1="4" x2="10" y2="20" />
-          </svg>
-          <span>Vivek</span>
-        </a>
-        <p class="site-footer__role">
-          Backend Engineer &middot; B.Tech CSE, CGC University, Mohali
-        </p>
-        <p class="site-footer__meta">
-          &copy; 2026 Vivek &middot; Handcrafted with HTML, CSS &amp; Vanilla JS
-        </p>
+    <div class="container">
+      <div class="site-footer__top-grid">
+        <div class="site-footer__identity">
+          <a class="site-footer__brand" href="#hero">
+            <svg
+              class="site-footer__icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="8 6 2 12 8 18" />
+              <polyline points="16 6 22 12 16 18" />
+              <line x1="14" y1="4" x2="10" y2="20" />
+            </svg>
+            <span>Vivek</span>
+          </a>
+          <p class="site-footer__summary">
+            Backend Engineer focused on Node.js, TypeScript, Express.js, and dependable database
+            architecture.
+          </p>
+          <p class="site-footer__status">
+            <span class="site-footer__status-dot" aria-hidden="true"></span>
+            <span>Open to backend roles &amp; internships</span>
+          </p>
+        </div>
+
+        <div class="site-footer__cols">
+          <div class="site-footer__col">
+            <h2 class="site-footer__heading">NAVIGATE</h2>
+            <ul class="site-footer__list site-footer__list--2col">
+              <li><a href="#hero">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#skills">Skills</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#background">Background</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="site-footer__col">
+            <h2 class="site-footer__heading">CONNECT</h2>
+            <ul class="site-footer__list">
+              <li>
+                <a href="https://github.com/vivekcodes07" target="_blank" rel="noopener noreferrer">
+                  GitHub (@vivekcodes07)
+                </a>
+              </li>
+              <li>
+                <a href="https://x.com/sherlock_codes" target="_blank" rel="noopener noreferrer">
+                  X (@sherlock_codes)
+                </a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/thisainthim___/" target="_blank" rel="noopener noreferrer">
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <a href="mailto:kumarvivek76923@gmail.com">kumarvivek76923@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
 
-      <nav class="site-footer__nav" aria-label="Footer navigation">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#background">Background</a>
-        <a href="#contact">Contact</a>
-      </nav>
-
-      <div class="site-footer__actions">
-        <div class="site-footer__socials">
-          <a href="https://github.com/vivekcodes07" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <span aria-hidden="true">/</span>
-          <a href="https://x.com/sherlock_codes" target="_blank" rel="noopener noreferrer">X</a>
-          <span aria-hidden="true">/</span>
-          <a href="mailto:kumarvivek76923@gmail.com">Email</a>
-        </div>
+      <div class="site-footer__bottom">
+        <p class="site-footer__meta">&copy; 2026 Vivek &middot; Mohali, India</p>
         <a class="site-footer__top" href="#hero" aria-label="Back to top">
           <span>Back to top</span>
           <span aria-hidden="true">&uarr;</span>
