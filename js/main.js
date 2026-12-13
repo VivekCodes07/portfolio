@@ -7,10 +7,109 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-   * 1. Sticky header state & top scroll progress bar
+   * 0. Smooth wheel & anchor scrolling (respects prefers-reduced-motion)
    * ------------------------------------------------------------------------ */
   const header = document.getElementById("site-header");
   const progressBar = document.getElementById("scroll-progress-bar");
+
+  if (!reducedMotion) {
+    let currentY = window.scrollY || 0;
+    let targetY = currentY;
+    let isAnimating = false;
+    let rafId = null;
+
+    function getMaxScroll() {
+      return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    }
+
+    function clampScroll(value) {
+      return Math.min(Math.max(value, 0), getMaxScroll());
+    }
+
+    function tickScroll() {
+      const diff = targetY - currentY;
+      if (Math.abs(diff) < 0.5) {
+        currentY = targetY;
+        window.scrollTo(0, currentY);
+        isAnimating = false;
+        rafId = null;
+        return;
+      }
+
+      currentY += diff * 0.11;
+      window.scrollTo(0, currentY);
+      rafId = requestAnimationFrame(tickScroll);
+    }
+
+    function kickScroll() {
+      if (!isAnimating) {
+        isAnimating = true;
+        currentY = window.scrollY || 0;
+        rafId = requestAnimationFrame(tickScroll);
+      }
+    }
+
+    window.addEventListener(
+      "wheel",
+      (event) => {
+        if (event.ctrlKey || event.metaKey) return;
+        event.preventDefault();
+
+        let delta = event.deltaY;
+        if (event.deltaMode === 1) delta *= 36;
+        else if (event.deltaMode === 2) delta *= window.innerHeight;
+
+        targetY = clampScroll(targetY + delta);
+        kickScroll();
+      },
+      { passive: false }
+    );
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!isAnimating) {
+          currentY = window.scrollY || 0;
+          targetY = currentY;
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("resize", () => {
+      targetY = clampScroll(targetY);
+      if (!isAnimating) {
+        currentY = window.scrollY || 0;
+      }
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (event) => {
+        const href = anchor.getAttribute("href");
+        if (!href || href === "#") return;
+        const target = document.querySelector(href);
+        if (!target) return;
+
+        event.preventDefault();
+        const headerOffset = header ? header.offsetHeight + 16 : 92;
+        const dest =
+          href === "#hero"
+            ? 0
+            : target.getBoundingClientRect().top + (window.scrollY || 0) - headerOffset;
+
+        targetY = clampScroll(dest);
+        kickScroll();
+
+        if (history.pushState) {
+          history.pushState(null, "", href);
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+   * 1. Sticky header state & top scroll progress bar
+   * ------------------------------------------------------------------------ */
 
   function updateScrollUI() {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
@@ -102,13 +201,16 @@
   }
 
   /* ------------------------------------------------------------------------
-   * 4. Scroll-reveal animations
+   * 4. Section-aware scroll-reveal animations
    * ------------------------------------------------------------------------ */
-  const revealItems = Array.from(document.querySelectorAll(".reveal"));
+  const revealItems = Array.from(
+    document.querySelectorAll(".reveal:not(.hero__intro):not(.hero__media):not(.hero__aside)")
+  );
 
   if (reducedMotion || !("IntersectionObserver" in window)) {
     revealItems.forEach((el) => el.classList.add("is-visible"));
   } else {
+    const sectionCounters = new WeakMap();
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
@@ -119,17 +221,38 @@
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -36px 0px",
+        threshold: 0.1,
+        rootMargin: "0px 0px -32px 0px",
       }
     );
 
-    revealItems.forEach((el, index) => {
-      // Subtle stagger for sibling cards
-      const delay = (index % 3) * 65;
+    revealItems.forEach((el) => {
+      const parent = el.closest("section") || document.body;
+      const count = sectionCounters.get(parent) || 0;
+      sectionCounters.set(parent, count + 1);
+      const delay = (count % 3) * 60;
       el.style.transitionDelay = `${delay}ms`;
       revealObserver.observe(el);
     });
+  }
+
+  /* ------------------------------------------------------------------------
+   * 5. Cursor-following card spotlight (pointer devices only)
+   * ------------------------------------------------------------------------ */
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+  if (!reducedMotion && finePointer) {
+    const spotlightSelector = ".focus-card, .skill-group, .project-card, .timeline__item";
+    document.addEventListener(
+      "pointermove",
+      (event) => {
+        const card = event.target.closest(spotlightSelector);
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+      },
+      { passive: true }
+    );
   }
 
   /* ------------------------------------------------------------------------
